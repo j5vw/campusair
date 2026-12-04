@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f2">
+  <title>CAMPUS AIR | Flight reservations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#flights" aria-label="CAMPUS AIR home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+     <span>CAMPUS <small>AIR</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#flights">Flights</a>
+      <button class="nav-link" id="open-bookings" type="button">My bookings <span class="booking-count" id="booking-count">0</span></button>
+    </nav>
+    <div class="topbar-note"><span class="status-dot"></span> Baghdad · Open for booking</div>
+  </header>
+
+  <main id="flights" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <i class="bx bx-paper-plane banner-plane plane-one" aria-hidden="true"></i>
+      <i class="bx bx-paper-plane banner-plane plane-two" aria-hidden="true"></i>
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR JOURNEY STARTS HERE</p>
+        <h1 id="page-title">Make room<br>for <em>somewhere new.</em></h1>
+      </div>
+     <p class="intro-copy">رحلات داخلية من بغداد إلى كل محافظات العراق.<br>اختر رحلتك، وجد مقعدك، وانطلق.</p>
+</section>
+
+    <section class="search-strip" aria-label="Search flights">
+      <label class="search-field">
+        <span class="field-label">FROM</span>
+        <span class="field-value"><span class="airport-code">BGW</span><span>Baghdad</span></span>
+      </label>
+      <span class="route-swap" aria-hidden="true"><i class="bx bx-right-arrow-alt"></i></span>
+      <label class="search-field destination-field" for="destination-filter">
+        <span class="field-label">TO</span>
+        <div class="destination-picker" id="destination-picker">
+          <button class="destination-trigger" id="destination-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span id="destination-value">All destinations</span><i class="bx bx-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="destination-menu" id="destination-menu" role="listbox" aria-label="Choose destination"></div>
+        </div>
+        <select id="destination-filter" class="field-value destination-select visually-hidden" aria-label="Destination">
+          <option value="all">All destinations</option>
+          <optgroup label="Iraq">
+            <option value="Basra">Basra</option>
+            <option value="Nineveh (Mosul)">Nineveh (Mosul)</option>
+            <option value="Erbil">Erbil</option>
+            <option value="Sulaymaniyah">Sulaymaniyah</option>
+            <option value="Duhok">Duhok</option>
+            <option value="Kirkuk">Kirkuk</option>
+            <option value="Diyala (Baqubah)">Diyala (Baqubah)</option>
+            <option value="Anbar (Ramadi)">Anbar (Ramadi)</option>
+            <option value="Babil (Hillah)">Babil (Hillah)</option>
+            <option value="Karbala">Karbala</option>
+            <option value="Najaf">Najaf</option>
+            <option value="Wasit (Kut)">Wasit (Kut)</option>
+            <option value="Al-Qadisiyyah (Diwaniyah)">Al-Qadisiyyah (Diwaniyah)</option>
+            <option value="Maysan (Amarah)">Maysan (Amarah)</option>
+            <option value="Dhi Qar (Nasiriyah)">Dhi Qar (Nasiriyah)</option>
+            <option value="Al-Muthanna (Samawah)">Al-Muthanna (Samawah)</option>
+            <option value="Saladin (Tikrit)">Saladin (Tikrit)</option>
+            <option value="Halabja">Halabja</option>
+          </optgroup>
+          <optgroup label="International">
+            <option value="Istanbul">Istanbul</option>
+            <option value="Dubai">Dubai</option>
+            <option value="Doha">Doha</option>
+            <option value="Amman">Amman</option>
+            <option value="Cairo">Cairo</option>
+          </optgroup>
+        </select>
+      </label>
+      <div class="dates-pair">
+        <label class="search-field date-field" for="travel-date">
+          <span class="field-label">DEPARTURE</span>
+          <input id="travel-date" class="field-value date-input" type="date" required>
+        </label>
+        <label class="search-field date-field return-date-field" id="return-date-field" for="return-date" hidden>
+          <span class="field-label">RETURN</span>
+          <input id="return-date" class="field-value date-input" type="date" disabled>
+        </label>
+        <p class="return-date-hint" id="return-date-hint" role="status" hidden></p>
+      </div>
+      <fieldset class="trip-type-field">
+        <legend class="field-label">TRIP TYPE</legend>
+        <div class="trip-type-control">
+          <label class="trip-option active">
+            <input type="radio" name="tripType" value="one-way" checked>
+            <span>One way</span>
+          </label>
+          <label class="trip-option">
+            <input type="radio" name="tripType" value="round-trip">
+            <span>Round trip</span>
+          </label>
+        </div>
+      </fieldset>
+      <button class="search-button" id="search-flights" type="button">Find a flight <span aria-hidden="true"><i class="bx bx-right-arrow-alt"></i></span></button>
+    </section>
+
+    <div class="workspace">
+      <section class="flight-section" aria-labelledby="flights-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DIRECT FROM BAGHDAD</p>
+            <h2 id="flights-heading">Available flights <span class="flight-count" id="flight-count">23</span></h2>
+          </div>
+          <span class="sort-label">Estimated fares <span aria-hidden="true">·</span> IQD</span>
+        </div>
+        <div class="flight-list" id="flight-list" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No flights match this destination. Try another city.</p>
+      </section>
+
+      <aside class="booking-panel" aria-labelledby="booking-heading">
+        <div class="destination-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%D8%B3%D9%88%D8%B1_%D9%82%D9%84%D8%B9%D8%A9_%D8%A3%D8%B1%D8%A8%D9%8A%D9%84_%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A.jpg/1280px-%D8%B3%D9%88%D8%B1_%D9%82%D9%84%D8%B9%D8%A9_%D8%A3%D8%B1%D8%A8%D9%8A%D9%84_%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A.jpg" alt="Ancient outer wall of Erbil Citadel in Iraq">
+          <div class="photo-shade"></div>
+          <div class="photo-caption"><span>ERBIL CITADEL · IRAQ</span><strong>A city with centuries of stories.</strong></div>
+          <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:%D8%B3%D9%88%D8%B1_%D9%82%D9%84%D8%B9%D8%A9_%D8%A3%D8%B1%D8%A8%D9%8A%D9%84_%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A.jpg" target="_blank" rel="noreferrer">Photo: JEHAN SHERKO · CC BY-SA 4.0</a>
+          <span class="photo-index">01 / 23</span>
+        </div>
+
+        <div class="booking-content">
+          <div class="panel-title-row">
+            <div>
+              <p class="eyebrow">YOUR FLIGHT</p>
+              <h2 id="booking-heading">Build your trip</h2>
+            </div>
+            <span class="step-number">01 <i>/ 03</i></span>
+          </div>
+
+          <div class="trip-progress" aria-label="Booking progress">
+            <span class="progress-step active"><i class="bx bx-check" aria-hidden="true"></i><b>Flight</b></span>
+            <span class="progress-line"></span>
+            <span class="progress-step"><i>2</i><b>Details</b></span>
+            <span class="progress-line"></span>
+            <span class="progress-step"><i>3</i><b>Payment</b></span>
+          </div>
+
+          <div class="selected-flight" id="selected-flight-summary"></div>
+
+          <section class="seat-section" aria-labelledby="seat-heading">
+            <div class="subsection-heading">
+              <h3 id="seat-heading">Choose a seat</h3>
+              <span class="seat-legend"><i></i> Available</span>
+            </div>
+            <div class="seat-map" id="seat-map" aria-label="Available seats"></div>
+            <p class="seat-hint" id="seat-hint" aria-live="polite">Select an available seat to continue.</p>
+          </section>
+
+          <form id="reservation-form">
+            <div class="subsection-heading passenger-heading">
+              <h3>Passenger details</h3>
+              <span class="step-number">02 <i>/ 03</i></span>
+            </div>
+            <div class="form-grid">
+              <label class="input-wrap full-width">
+                <span>Full name</span>
+                <input name="passengerName" type="text" placeholder="As shown on ID" autocomplete="name" required maxlength="70">
+              </label>
+              <label class="input-wrap full-width">
+                <span>Passenger ID</span>
+                <input name="passengerId" type="text" placeholder="Passport or national ID" required maxlength="40">
+              </label>
+            </div>
+
+            <div class="subsection-heading payment-heading">
+              <h3>Payment</h3>
+              <span class="step-number">03 <i>/ 03</i></span>
+            </div>
+            <fieldset class="payment-options">
+              <legend class="visually-hidden">Choose payment method</legend>
+              <label class="payment-option selected">
+                <input type="radio" name="paymentMethod" value="Visa" checked>
+                <span class="payment-icon visa-option-mark" aria-hidden="true">VISA</span>
+                <span>Visa</span>
+                <span class="radio-indicator"></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Cash">
+                <span class="payment-icon cash-icon" aria-hidden="true">◉</span>
+                <span>Cash</span>
+                <span class="radio-indicator"></span>
+              </label>
+            </fieldset>
+
+            <section class="card-details" id="card-details" aria-labelledby="card-details-heading">
+              <div class="card-details-heading">
+                <h4 id="card-details-heading">Card details</h4>
+                <div class="card-brands" aria-label="Accepted card type"><span class="visa-mark">VISA</span></div>
+              </div>
+              <label class="card-input-wrap">
+                <span>Card number</span>
+                <input id="demo-card-number" name="demoCardNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="23" aria-describedby="card-number-hint" required>
+                <small class="card-field-hint" id="card-number-hint">Demo Visa number: 4242 4242 4242 4242</small>
+              </label>
+              <div class="card-details-grid">
+                <label class="card-input-wrap">
+                  <span>Expiry date <span class="required-indicator">* Required</span></span>
+                  <input id="demo-card-expiry" name="demoCardExpiry" type="text" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="7" aria-describedby="expiry-hint" aria-required="true" required>
+                  <small class="card-field-hint" id="expiry-hint">MM / YY</small>
+                </label>
+                <label class="card-input-wrap">
+                  <span>Security code</span>
+                  <input id="demo-card-cvc" name="demoCardCvc" type="text" inputmode="numeric" autocomplete="off" placeholder="123" aria-describedby="cvc-hint" required>
+                  <small class="card-field-hint" id="cvc-hint">3 digits</small>
+                </label>
+              </div>
+              <label class="card-input-wrap cardholder-field">
+                <span>Name on card</span>
+                <input id="demo-cardholder" name="demoCardholder" type="text" autocomplete="off" placeholder="Demo cardholder" minlength="2" maxlength="70" required>
+              </label>
+              <p class="demo-payment-note">Demo checkout only. Do not enter real card details. No payment is processed or saved.</p>
+            </section>
+
+            <div class="total-row"><span>Total fare</span><strong id="total-price">115,280 د.ع</strong></div>
+            <button class="confirm-button" type="submit">Confirm reservation <span aria-hidden="true"><i class="bx bx-right-arrow-alt"></i></span></button>
+            <p class="payment-note">Secure booking <span>·</span> No hidden fees</p>
+          </form>
+          <div class="confirmation" id="confirmation" role="status" aria-live="polite" hidden></div>
+        </div>
+      </aside>
+    </div>
+    <footer class="site-footer">
+      <div class="about-us">
+        <p class="eyebrow">ABOUT US</p>
+        <h2>CAMPUS AIR</h2>
+        <p>رحلتك تبدأ من هنا، بخدمات حجز سهلة وسريعة داخل العراق.</p>
+      </div>
+      <div class="contact-info">
+        <a href="tel:+9647801234567"><i class="bx bx-phone" aria-hidden="true"></i> +964 780 123 4567</a>
+        <a href="mailto:hello@campusair.iq"><i class="bx bx-envelope" aria-hidden="true"></i> hello@campusair.iq</a>
+      </div>
+      <small>© 2026 CAMPUS AIR</small>
+    </footer>
+  </main>
+
+  <dialog class="bookings-dialog" id="bookings-dialog" aria-labelledby="bookings-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow">YOUR TRAVEL PLANS</p><h2 id="bookings-title">My bookings</h2></div>
+      <button class="icon-button" id="close-bookings" type="button" aria-label="Close bookings"><i class="bx bx-x" aria-hidden="true"></i></button>
+    </div>
+    <div id="bookings-list" class="bookings-list"></div>
+  </dialog>
+
+  <dialog class="cancel-dialog" id="cancel-dialog" aria-labelledby="cancel-title">
+    <div class="cancel-dialog-icon"><i class="bx bx-trash" aria-hidden="true"></i></div>
+    <h2 id="cancel-title">إلغاء الحجز؟</h2>
+    <p>هل أنت متأكد من إلغاء هذا الحجز؟<br>لا يمكن التراجع عن هذا الإجراء.</p>
+    <div class="cancel-dialog-actions">
+      <button class="cancel-back-button" id="cancel-back" type="button">رجوع</button>
+      <button class="cancel-confirm-button" id="cancel-confirm" type="button"><i class="bx bx-trash" aria-hidden="true"></i> إلغاء الحجز</button>
+    </div>
+  </dialog>
+</body>
+</html>
